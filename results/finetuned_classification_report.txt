@@ -1,0 +1,16 @@
+Fine-Tuned Model Test Results
+Threshold: 0.5
+Test Accuracy: 97.78%
+
+              precision    recall  f1-score   support
+
+     Healthy       0.94      1.00      0.97        15
+   Unhealthy       1.00      0.97      0.98        30
+
+    accuracy                           0.98        45
+   macro avg       0.97      0.98      0.98        45
+weighted avg       0.98      0.98      0.98        45
+
+Confusion Matrix:
+[[15  0]
+ [ 1 29]]

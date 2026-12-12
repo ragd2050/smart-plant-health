@@ -1,0 +1,1 @@
+Original Python classification.py and color_analysis.py from Smart-Plant-Health-Inspection(1).zip match the backend files byte-for-byte. Frontend uses existing API integration in frontend/src/lib/api.ts. A trained .keras file is required but is not included in available uploads.

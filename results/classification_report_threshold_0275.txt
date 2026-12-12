@@ -1,0 +1,11 @@
+Threshold: 0.275
+Test accuracy: 77.78%
+
+              precision    recall  f1-score   support
+
+     Healthy       0.78      0.47      0.58        15
+   Unhealthy       0.78      0.93      0.85        30
+
+    accuracy                           0.78        45
+   macro avg       0.78      0.70      0.72        45
+weighted avg       0.78      0.78      0.76        45

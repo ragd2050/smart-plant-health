@@ -1,0 +1,10 @@
+Test accuracy: 71.11%
+
+              precision    recall  f1-score   support
+
+     Healthy       0.54      0.93      0.68        15
+   Unhealthy       0.95      0.60      0.73        30
+
+    accuracy                           0.71        45
+   macro avg       0.74      0.77      0.71        45
+weighted avg       0.81      0.71      0.72        45

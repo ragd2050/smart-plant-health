@@ -1,0 +1,200 @@
+@import "tailwindcss";
+@import "@fontsource-variable/manrope/wght.css";
+
+/*
+ * Smart Plant design system (v5)
+ * ------------------------------------------------------------------
+ * Type     Manrope, one family; hierarchy by size and weight
+ * Color    white #FFFFFF · off-white #F7FAF8 · soft mint #E4F5EB
+ *          brand green #32A874 · yellow accent #F3C76B (sparingly)
+ *          text #24372F / #64736A · borders #E4EBE5
+ *          Buttons use a deeper shade of the brand green (#23845A) so white
+ *          text meets WCAG AA contrast; #32A874 is used for accents and states.
+ * Radius   8px controls · 12px panels · 16px media
+ * Layout   1200px container · 80px section rhythm (64px mobile)
+ * Elevation  borders first; shadows only on media and the product preview
+ */
+@theme {
+  --color-white: #ffffff;
+  --color-paper: #f7faf8;
+  --color-mint: #e4f5eb;
+  --color-brand: #32a874;
+  --color-brand-hover: #278b5f;
+  --color-action: #23845a;
+  --color-action-hover: #1c704c;
+  --color-green-ink: #1e7a51;
+  --color-sun: #f3c76b;
+  --color-sun-soft: #fdf3dc;
+  --color-ink: #24372f;
+  --color-body: #3e5047;
+  --color-muted: #64736a;
+  --color-subtle: #8f9b93;
+  --color-line: #e4ebe5;
+  --color-line-strong: #d0dcd3;
+
+  /* health status: distinct from the brand green and the accent yellow */
+  --color-healthy: #1f8f5c;
+  --color-healthy-bg: #e4f5eb;
+  --color-warn: #c2620a;
+  --color-warn-bg: #fff2e0;
+  --color-warn-ink: #8a4507;
+
+  /* segmentation colors, identical to src/color_analysis.py */
+  --color-seg-green: #3e8e41;
+  --color-seg-yellow: #e0b53a;
+  --color-seg-brown: #7a4e2d;
+  --color-seg-other: #b2bab2;
+
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radius-control: 8px;
+  --radius-panel: 12px;
+  --radius-media: 16px;
+
+  --shadow-media: 0 1px 2px rgba(36, 55, 47, 0.04), 0 12px 32px -16px rgba(36, 55, 47, 0.22);
+  --shadow-pop: 0 4px 16px rgba(36, 55, 47, 0.08);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5.5rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    background: var(--color-white);
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-ink);
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-mint);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+  .section {
+    padding-block: 4rem;
+  }
+  @media (min-width: 1024px) {
+    .section {
+      padding-block: 5rem;
+    }
+  }
+
+  .text-display {
+    font-size: clamp(2.25rem, 4.2vw, 3.25rem);
+    font-weight: 750;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+  }
+  .text-h1 {
+    font-size: clamp(2rem, 3.4vw, 2.625rem);
+    font-weight: 750;
+    line-height: 1.16;
+    letter-spacing: -0.028em;
+  }
+  .text-h2 {
+    font-size: clamp(1.625rem, 2.6vw, 2.125rem);
+    font-weight: 750;
+    line-height: 1.22;
+    letter-spacing: -0.024em;
+  }
+  .text-h3 {
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+  }
+  .text-lead {
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: var(--color-muted);
+  }
+  .text-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--color-green-ink);
+  }
+  .text-kicker::before {
+    content: "";
+    width: 1rem;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--color-sun);
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .panel {
+    background: var(--color-white);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-panel);
+  }
+  .link {
+    font-weight: 700;
+    color: var(--color-green-ink);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.2s ease;
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+@keyframes scan {
+  0% {
+    top: -4rem;
+  }
+  100% {
+    top: 100%;
+  }
+}

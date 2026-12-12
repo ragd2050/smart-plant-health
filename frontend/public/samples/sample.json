@@ -1,0 +1,18 @@
+{
+  "note": "Synthetic sample leaf rendered for the interface preview. Processed with src/color_analysis.py.",
+  "status": "ok",
+  "messages": [],
+  "size": [
+    768,
+    576
+  ],
+  "percentages": {
+    "Green": 97.9,
+    "Yellow": 2.0,
+    "Brown": 0.0,
+    "Other": 0.0
+  },
+  "leaf_pixels": 89471,
+  "leaf_area_fraction": 0.202,
+  "regions": 1
+}

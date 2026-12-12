@@ -1,0 +1,22 @@
+﻿.env
+.env.*
+!.env.example
+**/node_modules/
+**/.next/
+**/.venv/
+**/__pycache__/
+*.pyc
+*.log
+.vercel/
+.DS_Store
+Thumbs.db
+
+# Training dataset
+dataset/
+dataset_quality_report/
+
+# Unused model files
+backend/models/basil_health_model.keras
+backend/models/basil_health_model_backup.keras
+
+dataset_quality_report/
